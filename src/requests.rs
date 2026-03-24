@@ -242,6 +242,17 @@ pub struct LaunchRequestArguments {
      */
     #[serde(skip_serializing_if = "Option::is_none")]
     pub __session_id: Option<String>,
+
+    /**
+     * Additional adapter-specific properties.
+     *
+     * Per the DAP spec, launch request arguments are not part of the
+     * specification — they are entirely debugger/runtime specific. This field
+     * captures any properties not explicitly modeled above so that adapters
+     * can pass arbitrary data without modifying this crate.
+     */
+    #[serde(flatten)]
+    pub additional_data: std::collections::HashMap<String, serde_json::Value>,
 }
 
 #[derive(Debug, Eq, PartialEq, Clone, Deserialize, Serialize)]
